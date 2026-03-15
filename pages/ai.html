@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>AI Assistant</h1>
+    <p id="streakBadge" class="streak-badge">Streak: --</p>
+    <nav class="top-nav">
+      <a href="../index.html">Dashboard</a>
+      <a href="./work.html">Work</a>
+      <a href="./personal.html">Personal</a>
+      <a href="./habits.html">Habits</a>
+      <a href="./journal.html">Journal</a>
+      <a href="./analytics.html">Analytics</a>
+      <a href="./timetable.html">TimeTable</a>
+      <a href="./ai.html" aria-current="page">AI</a>
+    </nav>
+  </header>
+
+  <main class="ai-layout">
+    <aside class="card ai-sidebar">
+      <div class="ai-sidebar-header">
+        <h2>Sessions</h2>
+        <button id="aiNewSessionBtn" type="button" class="task-done-btn">+ New</button>
+      </div>
+      <div id="aiSessionList" class="ai-session-list" role="list"></div>
+
+      <label class="auth-label" for="aiProviderSelect">Provider</label>
+      <select id="aiProviderSelect" class="auth-control">
+        <option value="ChatGPT">ChatGPT</option>
+        <option value="Gemini">Gemini</option>
+        <option value="Grok">Grok</option>
+        <option value="DeepSeek">DeepSeek</option>
+        <option value="OpenRouter">OpenRouter</option>
+      </select>
+
+      <label class="auth-label" for="aiProfileInput">My Profile</label>
+      <textarea id="aiProfileInput" class="auth-control ai-profile-input" rows="5" placeholder="Describe yourself: goals, work context, habits. This gets injected as context into every conversation."></textarea>
+      <button id="aiSaveProfileBtn" type="button">Save Profile</button>
+
+      <div class="ai-tool ai-context-panel">
+        <h3>AI Controls</h3>
+        <label class="ai-toggle-row"><input id="aiIncludeSiteContext" type="checkbox" checked> Share site context</label>
+        <label class="ai-toggle-row"><input id="aiIncludeCodeContext" type="checkbox" checked> Share code map</label>
+        <label class="ai-toggle-row"><input id="aiVoiceReplies" type="checkbox"> Speak replies aloud</label>
+        <p id="aiContextStatus" class="muted">AI can use your page structure and frontend code summary.</p>
+      </div>
+    </aside>
+
+    <section class="card ai-chat-shell">
+      <div class="ai-chat-header">
+        <h2 id="aiActiveSessionTitle">Session</h2>
+        <div class="task-actions">
+          <button id="aiRenameSessionBtn" type="button" class="task-done-btn task-reschedule-btn">Rename</button>
+          <button id="aiDeleteSessionBtn" type="button" class="task-done-btn task-edit-btn">Delete</button>
+        </div>
+      </div>
+
+      <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+
+      <form id="aiComposerForm" class="ai-composer-row">
+        <input id="aiPromptInput" type="text" placeholder="Ask me anything about your tasks, habits, or life OS..." required>
+        <div class="ai-composer-actions">
+          <button id="aiMicBtn" type="button" class="secondary-btn">Voice</button>
+          <button id="aiSendBtn" type="submit">Send</button>
+        </div>
+      </form>
+      <p id="aiStatus" class="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="../auth.js"></script>
+  <script type="module" src="./ai.js"></script>
+</body>
+</html>
